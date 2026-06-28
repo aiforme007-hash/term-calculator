@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Term Insurance Calculator India | How Much Cover Do You Need?</title>
+<meta name="description" content="Free term insurance calculator for Indians. Find out exactly how much life cover you need based on your income, loans, goals and existing investments.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0A1628;color:#fff;min-height:100vh;padding:0 16px 60px}
+.hero{text-align:center;padding:40px 16px 32px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#00C89620;border:1px solid #00C896;color:#00C896;font-size:12px;font-weight:600;letter-spacing:.06em;padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.hero h1{font-size:clamp(22px,4vw,36px);font-weight:700;line-height:1.25;color:#fff;margin-bottom:10px}
+.hero h1 span{color:#00C896}
+.hero p{font-size:15px;color:#8899bb;max-width:520px;margin:0 auto}
+.card{background:#0F2244;border:1px solid #1E4A8C;border-radius:16px;padding:24px;max-width:680px;margin:0 auto 20px}
+.section-head{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section-head.add{color:#00C896}
+.section-head.sub{color:#FF6666}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot.add{background:#00C896}
+.dot.sub{background:#FF6666}
+.field{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#162D5E20;border:1px solid #1E4A8C;border-radius:10px;margin-bottom:10px}
+.field-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.field-icon.add{background:#00C89615}
+.field-icon.sub{background:#FF666615}
+.field-info{flex:1;min-width:0}
+.field-info strong{font-size:13px;font-weight:600;color:#fff;display:block;margin-bottom:2px}
+.field-info small{font-size:11px;color:#6688aa}
+.input-group{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.rupee{font-size:14px;color:#8899bb;font-weight:600}
+.input-group input{width:120px;text-align:right;font-size:14px;font-weight:600;padding:8px 10px;border:1px solid #1E4A8C;border-radius:8px;background:#0A1628;color:#fff;outline:none;transition:border .2s}
+.input-group input:focus{border-color:#00C896}
+.input-group input::-webkit-inner-spin-button{opacity:.4}
+.result-card{background:linear-gradient(135deg,#0F3A2A,#0A2840);border:1px solid #00C896;border-radius:16px;padding:28px;max-width:680px;margin:0 auto 20px;position:relative;overflow:hidden}
+.result-card::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:#00C89610;border-radius:50%}
+.result-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#00C896;margin-bottom:8px}
+.result-amount{font-size:clamp(32px,6vw,52px);font-weight:700;color:#fff;line-height:1;margin-bottom:6px}
+.result-desc{font-size:13px;color:#8899bb;margin-bottom:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px}
+.badge.ok{background:#00C89620;color:#00C896;border:1px solid #00C896}
+.badge.warn{background:#F5C51820;color:#F5C518;border:1px solid #F5C518}
+.badge.crit{background:#FF444420;color:#FF6666;border:1px solid #FF4444}
+.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.bk{background:#0A162880;border:1px solid #1E4A8C;border-radius:10px;padding:12px 14px}
+.bk-label{font-size:11px;color:#6688aa;margin-bottom:4px}
+.bk-value{font-size:17px;font-weight:700;color:#fff}
+.bk-value.green{color:#00C896}
+.bk-value.red{color:#FF6666}
+.tips-card{background:#0F2244;border:1px solid #1E4A8C;border-radius:16px;padding:20px;max-width:680px;margin:0 auto 20px}
+.tip{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #1E4A8C20;font-size:13px;color:#8899bb;line-height:1.5}
+.tip:last-child{border-bottom:none;padding-bottom:0}
+.tip strong{color:#fff}
+.footer{text-align:center;max-width:680px;margin:0 auto;font-size:12px;color:#445566;line-height:1.7}
+.footer a{color:#00C896;text-decoration:none}
+@media(max-width:480px){
+  .field{flex-wrap:wrap}
+  .input-group input{width:100px}
+  .breakdown{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">🛡️ FREE CALCULATOR</div>
+  <h1>How Much Term Insurance<br>Does a <span>30-Year-Old</span> Actually Need?</h1>
+  <p>Fill your real numbers below — get your exact cover amount in seconds</p>
+</div>
+
+<div class="card">
+  <div class="section-head add"><div class="dot add"></div>ADD — Your liabilities &amp; future goals</div>
+
+  <div class="field">
+    <div class="field-icon add">💼</div>
+    <div class="field-info">
+      <strong>Annual income</strong>
+      <small>We use 15× as the base multiplier</small>
+    </div>
+    <div class="input-group">
+      <span class="rupee">₹</span>
+      <input type="number" id="income" value="1500000" min="0" step="100000">
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-icon add">🏠</div>
+    <div class="field-info">
+      <strong>Outstanding loans &amp; EMIs</strong>
+      <small>Home loan, car loan, personal loans</small>
+    </div>
+    <div class="input-group">
+      <span class="rupee">₹</span>
+      <input type="number" id="loans" value="5000000" min="0" step="100000">
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-icon add">🎓</div>
+    <div class="field-info">
+      <strong>Children's education fund</strong>
+      <small>Higher education, professional courses</small>
+    </div>
+    <div class="input-group">
+      <span class="rupee">₹</span>
+      <input type="number" id="education" value="4000000" min="0" step="100000">
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-icon add">💍</div>
+    <div class="field-info">
+      <strong>Marriage &amp; life goals</strong>
+      <small>Wedding, travel, major milestones</small>
+    </div>
+    <div class="input-group">
+      <span class="rupee">₹</span>
+      <input type="number" id="goals" value="2000000" min="0" step="100000">
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-icon add">🛡️</div>
+    <div class="field-info">
+      <strong>Emergency corpus needed</strong>
+      <small>Typically 12–24 months of expenses</small>
+    </div>
+    <div class="input-group">
+      <span class="rupee">₹</span>
+      <input type="number" id="emergency" value="2000000" min="0" step="100000">
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-head sub"><div class="dot sub"></div>SUBTRACT — What you already have</div>
+
+  <div class="field">
+    <div class="field-icon sub">📈</div>
+    <div class="field-info">
+      <strong>Existing investments &amp; assets</strong>
+      <small>Mutual funds, FDs, PPF, EPF, stocks, gold</small>
+    </div>
+    <div class="input-group">
+      <span class="rupee">₹</span>
+      <input type="number" id="investments" value="3000000" min="0" step="100000">
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-icon sub">📋</div>
+    <div class="field-info">
+      <strong>Current life insurance cover</strong>
+      <small>All existing policies combined (total sum assured)</small>
+    </div>
+    <div class="input-group">
+      <span class="rupee">₹</span>
+      <input type="number" id="existing" value="5000000" min="0" step="100000">
+    </div>
+  </div>
+</div>
+
+<div class="result-card">
+  <div class="result-label">🎯 Your recommended cover</div>
+  <div class="result-amount" id="result-amount">₹3.5 Cr</div>
+  <div class="result-desc" id="result-desc">Additional cover you should buy right now</div>
+  <div class="badge warn" id="status-badge">⚠️ <span id="badge-text">Underinsured</span></div>
+
+  <div class="breakdown">
+    <div class="bk">
+      <div class="bk-label">Total need (gross)</div>
+      <div class="bk-value green" id="gross-need">—</div>
+    </div>
+    <div class="bk">
+      <div class="bk-label">Already covered</div>
+      <div class="bk-value red" id="already-covered">—</div>
+    </div>
+    <div class="bk">
+      <div class="bk-label">Income × 15 base</div>
+      <div class="bk-value" id="income-base">—</div>
+    </div>
+    <div class="bk">
+      <div class="bk-label">Est. monthly premium</div>
+      <div class="bk-value" id="monthly-prem">—</div>
+    </div>
+  </div>
+</div>
+
+<div class="tips-card">
+  <div class="section-head add" style="margin-bottom:10px"><div class="dot add"></div>Quick tips</div>
+  <div class="tip">💡 <span><strong>Buy early.</strong> A 25-year-old pays ~₹550/mo for ₹1 Cr cover. At 35, the same costs ₹1,100/mo.</span></div>
+  <div class="tip">🚫 <span><strong>Never mix investment + insurance.</strong> ULIPs give poor returns AND poor cover. Buy term + invest the difference in mutual funds.</span></div>
+  <div class="tip">📢 <span><strong>Always disclose health history.</strong> Hidden conditions = rejected claim. Be 100% honest in the application.</span></div>
+  <div class="tip">✅ <span><strong>Check claim settlement ratio.</strong> Choose insurers with 97%+ CSR — HDFC Life, Max Life, LIC are solid choices.</span></div>
+</div>
+
+<div class="footer">
+  <p>This calculator is for educational purposes only.<br>
+  Consult a <strong>Certified Financial Planner (CFP)</strong> for personalised advice.<br>
+  Premium estimate assumes age 30, non-smoker, 30-year term policy.<br><br>
+  Made with ❤️ for Indian families · Share freely</p>
+</div>
+
+<script>
+function fmt(n){
+  if(n===0)return'₹0';
+  const abs=Math.abs(n);
+  let s;
+  if(abs>=10000000)s='₹'+(abs/10000000).toFixed(2).replace(/\.?0+$/,'')+' Cr';
+  else if(abs>=100000)s='₹'+(abs/100000).toFixed(1).replace(/\.?0+$/,'')+' L';
+  else s='₹'+Math.round(abs).toLocaleString('en-IN');
+  return n<0?'-'+s:s;
+}
+
+function calc(){
+  const g=id=>Math.max(0,parseFloat(document.getElementById(id).value)||0);
+  const income=g('income'),loans=g('loans'),edu=g('education'),
+        goals=g('goals'),emerg=g('emergency'),inv=g('investments'),existing=g('existing');
+  const base=income*15;
+  const gross=base+loans+edu+goals+emerg;
+  const covered=inv+existing;
+  const net=Math.max(0,gross-covered);
+  const prem=Math.round(net*0.00065/12);
+
+  document.getElementById('result-amount').textContent=net===0?'You are covered!':fmt(net);
+  document.getElementById('gross-need').textContent=fmt(gross);
+  document.getElementById('already-covered').textContent=fmt(covered);
+  document.getElementById('income-base').textContent=fmt(base);
+  document.getElementById('monthly-prem').textContent=net===0?'₹0':fmt(prem)+'/mo';
+
+  const badge=document.getElementById('status-badge');
+  const bt=document.getElementById('badge-text');
+  const desc=document.getElementById('result-desc');
+
+  if(net===0){
+    badge.className='badge ok';
+    badge.childNodes[0].textContent='✅ ';
+    bt.textContent='Well covered — great job!';
+    desc.textContent='Your existing cover is sufficient for your current situation';
+  } else if(net<5000000){
+    badge.className='badge warn';
+    badge.childNodes[0].textContent='⚠️ ';
+    bt.textContent='Underinsured by '+fmt(net);
+    desc.textContent='Additional cover you should buy today to protect your family';
+  } else {
+    badge.className='badge crit';
+    badge.childNodes[0].textContent='🚨 ';
+    bt.textContent='Critically underinsured by '+fmt(net);
+    desc.textContent='Buy additional cover urgently — your family is at serious financial risk';
+  }
+}
+
+['income','loans','education','goals','emergency','investments','existing'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',calc);
+});
+calc();
+</script>
+</body>
+</html>
